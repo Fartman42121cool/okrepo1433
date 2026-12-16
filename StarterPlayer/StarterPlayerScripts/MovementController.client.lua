@@ -1,6 +1,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 
 local Player = Players.LocalPlayer
 local MovementFolder = ReplicatedStorage:WaitForChild("Movement")
@@ -26,6 +27,15 @@ local function SetupCharacter(Character)
 		end
 
 		if Humanoid.FloorMaterial ~= Enum.Material.Air then
+			return
+		end
+
+		local IsStrafing = UserInputService:IsKeyDown(Enum.KeyCode.A)
+			or UserInputService:IsKeyDown(Enum.KeyCode.D)
+		local IsMovingForwardOrBackward = UserInputService:IsKeyDown(Enum.KeyCode.W)
+			or UserInputService:IsKeyDown(Enum.KeyCode.S)
+
+		if not IsStrafing or IsMovingForwardOrBackward then
 			return
 		end
 

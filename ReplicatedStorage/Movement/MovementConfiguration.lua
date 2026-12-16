@@ -3,10 +3,6 @@ local MovementConfiguration = {
 		Acceleration = 18,
 		MaxWishSpeed = 30,
 	},
-
-	Character = {
-		RotationResponsiveness = 12,
-	},
 }
 
 return MovementConfiguration

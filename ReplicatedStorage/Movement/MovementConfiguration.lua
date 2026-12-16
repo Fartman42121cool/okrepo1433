@@ -1,9 +1,6 @@
 local MovementConfiguration = {
 	Ground = {
-		Acceleration = 14,
-		Friction = 5,
-		StopSpeed = 8,
-		MaxWishSpeed = 24,
+		WalkSpeed = 24,
 	},
 
 	Air = {
@@ -12,9 +9,7 @@ local MovementConfiguration = {
 	},
 
 	Jump = {
-		Velocity = 50,
-		BufferTime = 0.1,
-		AutoBhop = false,
+		Power = 50,
 	},
 
 	Character = {

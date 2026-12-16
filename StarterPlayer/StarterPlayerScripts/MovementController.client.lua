@@ -21,43 +21,25 @@ local function SetupCharacter(Character)
 	Humanoid.WalkSpeed = MovementConfiguration.Ground.WalkSpeed
 	Humanoid.UseJumpPower = true
 	Humanoid.JumpPower = MovementConfiguration.Jump.Power
-	Humanoid.AutoRotate = false
+	Humanoid.AutoRotate = true
 
 	CharacterConnection = RunService.PreSimulation:Connect(function(DeltaTime)
 		if Humanoid.Health <= 0 or not RootPart.Parent then
 			return
 		end
 
+		if Humanoid.FloorMaterial ~= Enum.Material.Air then
+			return
+		end
+
 		local MoveDirection = Humanoid.MoveDirection
 		local WishDirection = Vector3.new(MoveDirection.X, 0, MoveDirection.Z)
-		local HasMovementInput = WishDirection.Magnitude > 0.001
 
-		if HasMovementInput then
-			WishDirection = WishDirection.Unit
-
-			local TargetCFrame = CFrame.lookAt(
-				RootPart.Position,
-				RootPart.Position + WishDirection
-			)
-
-			local RotationAlpha = 1 - math.exp(
-				-MovementConfiguration.Character.RotationResponsiveness * DeltaTime
-			)
-
-			RootPart.CFrame = RootPart.CFrame:Lerp(TargetCFrame, RotationAlpha)
-		end
-
-		local IsGrounded = Humanoid.FloorMaterial ~= Enum.Material.Air
-
-		if IsGrounded then
+		if WishDirection.Magnitude <= 0.001 then
 			return
 		end
 
-		Humanoid:Move(Vector3.zero, false)
-
-		if not HasMovementInput then
-			return
-		end
+		WishDirection = WishDirection.Unit
 
 		local Velocity = RootPart.AssemblyLinearVelocity
 		local HorizontalVelocity = Vector3.new(Velocity.X, 0, Velocity.Z)

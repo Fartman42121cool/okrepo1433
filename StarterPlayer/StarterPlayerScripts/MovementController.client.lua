@@ -18,9 +18,6 @@ local function SetupCharacter(Character)
 	local Humanoid = Character:WaitForChild("Humanoid")
 	local RootPart = Character:WaitForChild("HumanoidRootPart")
 
-	Humanoid.WalkSpeed = MovementConfiguration.Ground.WalkSpeed
-	Humanoid.UseJumpPower = true
-	Humanoid.JumpPower = MovementConfiguration.Jump.Power
 	Humanoid.AutoRotate = true
 
 	CharacterConnection = RunService.PreSimulation:Connect(function(DeltaTime)

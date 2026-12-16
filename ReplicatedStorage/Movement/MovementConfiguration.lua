@@ -1,8 +1,4 @@
 local MovementConfiguration = {
-	Ground = {
-		WalkSpeed = 24,
-	},
-
 	Air = {
 		Acceleration = 18,
 		MaxWishSpeed = 30,

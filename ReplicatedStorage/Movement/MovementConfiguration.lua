@@ -4,10 +4,6 @@ local MovementConfiguration = {
 		MaxWishSpeed = 30,
 	},
 
-	Jump = {
-		Power = 50,
-	},
-
 	Character = {
 		RotationResponsiveness = 12,
 	},

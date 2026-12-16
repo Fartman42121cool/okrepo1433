@@ -119,6 +119,20 @@ local function SetupCharacter(Character)
 		local WishDirection, InputMagnitude = GetWishMovement(RootPart)
 		local IsGrounded = Humanoid.FloorMaterial ~= Enum.Material.Air
 
+		Humanoid:Move(WishDirection * InputMagnitude, false)
+
+		if InputMagnitude > 0 then
+			local TargetCFrame = CFrame.lookAt(
+				RootPart.Position,
+				RootPart.Position + WishDirection
+			)
+			local RotationAlpha = 1 - math.exp(
+				-MovementConfiguration.Character.RotationResponsiveness * DeltaTime
+			)
+
+			RootPart.CFrame = RootPart.CFrame:Lerp(TargetCFrame, RotationAlpha)
+		end
+
 		if IsGrounded then
 			HorizontalVelocity = MovementMath.ApplyFriction(
 				HorizontalVelocity,

@@ -1,12 +1,15 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
 
 local Player = Players.LocalPlayer
 local MovementFolder = ReplicatedStorage:WaitForChild("Movement")
 local MovementConfiguration = require(MovementFolder:WaitForChild("MovementConfiguration"))
 local MovementMath = require(MovementFolder:WaitForChild("MovementMath"))
+
+local STRAFE_FORWARD_TOLERANCE = 0.15
+local MINIMUM_STRAFE_INPUT = 0.1
 
 local CharacterConnection
 
@@ -30,15 +33,6 @@ local function SetupCharacter(Character)
 			return
 		end
 
-		local IsStrafing = UserInputService:IsKeyDown(Enum.KeyCode.A)
-			or UserInputService:IsKeyDown(Enum.KeyCode.D)
-		local IsMovingForwardOrBackward = UserInputService:IsKeyDown(Enum.KeyCode.W)
-			or UserInputService:IsKeyDown(Enum.KeyCode.S)
-
-		if not IsStrafing or IsMovingForwardOrBackward then
-			return
-		end
-
 		local MoveDirection = Humanoid.MoveDirection
 		local WishDirection = Vector3.new(MoveDirection.X, 0, MoveDirection.Z)
 
@@ -46,7 +40,27 @@ local function SetupCharacter(Character)
 			return
 		end
 
+		local Camera = Workspace.CurrentCamera
+		if not Camera then
+			return
+		end
+
+		local CameraForward = Vector3.new(Camera.CFrame.LookVector.X, 0, Camera.CFrame.LookVector.Z)
+		if CameraForward.Magnitude <= 0.001 then
+			return
+		end
+
+		CameraForward = CameraForward.Unit
+		local CameraRight = Vector3.new(-CameraForward.Z, 0, CameraForward.X)
+
 		WishDirection = WishDirection.Unit
+
+		local ForwardInput = math.abs(WishDirection:Dot(CameraForward))
+		local StrafeInput = math.abs(WishDirection:Dot(CameraRight))
+
+		if ForwardInput > STRAFE_FORWARD_TOLERANCE or StrafeInput < MINIMUM_STRAFE_INPUT then
+			return
+		end
 
 		local Velocity = RootPart.AssemblyLinearVelocity
 		local HorizontalVelocity = Vector3.new(Velocity.X, 0, Velocity.Z)
